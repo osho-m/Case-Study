@@ -1,6 +1,6 @@
 # Case Study: Future Sales Prediction
 
-This repository contains a compact Python case study for exploring advertising data and estimating future sales with linear regression. The workflow is implemented in [`Future Sales Prediction.py`](Future%20Sales%20Prediction.py).
+[`Future Sales Prediction.py`](Future%20Sales%20Prediction.py) estimates sales from spending on TV, radio and newspaper ads. To try your own budget, keep those three inputs in that order.
 
 The script:
 
