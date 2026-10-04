@@ -11,3 +11,10 @@ The script:
 - prints the holdout R² score and a prediction for `[TV, Radio, Newspaper] = [230.1, 37.8, 69.2]`.
 
 The dataset is not committed to this repository. Supply a compatible `advertising.csv` file before running the script.
+
+## Documentation
+
+- [Setup and run](docs/setup.md)
+- [Input data contract](docs/data-contract.md)
+- [Model notes](docs/model-notes.md)
+- [Interpretation and limitations](docs/interpretation-and-limitations.md)
