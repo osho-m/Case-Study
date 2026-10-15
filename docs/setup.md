@@ -8,7 +8,7 @@ Use Python 3.9 or later. The case study imports pandas, NumPy, scikit-learn, Plo
 python -m venv .venv
 ```
 
-Activate the environment with your platform's normal command, then install the packages used by the script:
+From the repository root, run `source .venv/bin/activate` in Bash or `.\.venv\Scripts\Activate.ps1` in PowerShell. Install the packages with the same Python interpreter you will use for the script.
 
 ```bash
 python -m pip install pandas numpy scikit-learn plotly statsmodels
@@ -16,7 +16,13 @@ python -m pip install pandas numpy scikit-learn plotly statsmodels
 
 ## Provide the input file
 
-Put `advertising.csv` alongside `Future Sales Prediction.py`. The file is intentionally not bundled with the repository; see [the data contract](data-contract.md) for the required columns.
+Put `advertising.csv` alongside `Future Sales Prediction.py`. Check the [required columns](data-contract.md) before running.
+
+If pandas rejects the positional argument in `data.drop(["Sales"], 1)`, replace the feature assignment in your working copy with the following line. Selecting the columns explicitly also keeps an exported row index out of the model.
+
+```python
+x = data[["TV", "Radio", "Newspaper"]].to_numpy()
+```
 
 ## Run the workflow
 
