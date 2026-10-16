@@ -10,11 +10,15 @@ The current implementation is deliberately small and follows a reproducible base
 
 The fixed split seed makes the script's train-test partition repeatable for the same input file. It does not make results comparable across different datasets or preprocessing decisions.
 
-To experiment without changing the feature order, replace the final sample vector with another three-value array:
+## Compare two budgets with the same total
+
+After fitting the model with the three channels in the order above, move ten units from TV to radio and leave newspaper spending unchanged.
 
 ```python
-features = np.array([[tv_value, radio_value, newspaper_value]])
-print(model.predict(features))
+budgets = np.array([[230.1, 37.8, 69.2],
+                    [220.1, 47.8, 69.2]])
+baseline, shifted = model.predict(budgets)
+print("Change in predicted sales", shifted - baseline)
 ```
 
-Keep the column order aligned with the input file used to train the model. If you add features, update both the data preparation and the prediction vector together.
+With this linear model the difference should equal `10 * (model.coef_[1] - model.coef_[0])` up to rounding. The intercept and newspaper term cancel. Check that both budgets fall within the range of the training data before interpreting the difference.
