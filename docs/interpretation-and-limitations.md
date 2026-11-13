@@ -11,4 +11,17 @@ Other practical limits of the current workflow:
 - Missing values are only reported; they are not handled automatically.
 - The fitted model is kept in memory for the duration of the script and is not saved for reuse.
 
-Use the case study for learning and baseline experimentation. Validate dataset provenance, feature definitions, and business assumptions before using a model output in a decision process.
+## How large are the misses?
+
+Run this after fitting the model. Both predictions use the same holdout rows, and the baseline uses only the training mean.
+
+```python
+from sklearn.metrics import mean_absolute_error
+
+predicted = model.predict(xtest)
+baseline = np.full(len(ytest), ytrain.mean())
+print("Model MAE", mean_absolute_error(ytest, predicted))
+print("Baseline MAE", mean_absolute_error(ytest, baseline))
+```
+
+The smaller value wins on this split. Both errors use the units of the CSV's `Sales` column. If rows represent successive periods, evaluate on later observations before drawing conclusions about future sales.
