@@ -1,14 +1,12 @@
-# Case Study: Future Sales Prediction
+# Python case studies
+
+The [notebook index](docs/notebooks.md) lists all 19 examples by data source. Seven fetch their inputs and twelve read local CSVs. For a standalone Python example, start with the sales model below.
+
+## Future sales prediction
 
 [`Future Sales Prediction.py`](Future%20Sales%20Prediction.py) estimates sales from spending on TV, radio and newspaper ads. To try your own budget, keep those three inputs in that order.
 
-The script:
-
-- loads an `advertising.csv` file from the repository root;
-- checks missing values and explores the relationship between `Sales` and each advertising channel with Plotly scatter plots;
-- prints correlations with `Sales`;
-- trains a scikit-learn `LinearRegression` model using an 80/20 train-test split with `random_state=42`;
-- prints the holdout R² score and a prediction for `[TV, Radio, Newspaper] = [230.1, 37.8, 69.2]`.
+The script plots each channel against sales, prints correlations and fits a linear model on 80% of the rows. The last two outputs are the R² score on the remaining rows and a sales prediction for the sample budget `[230.1, 37.8, 69.2]`.
 
 The dataset is not committed to this repository. Supply a compatible `advertising.csv` file before running the script.
 
